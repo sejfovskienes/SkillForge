@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>SkillForge</title></head>
+<body>
+  {% if user.is_authenticated %}
+    <p>Hello, {{ user.username }} — <a href="{% url 'profile' %}">Profile</a> — <a href="{% url 'logout' %}">Log out</a></p>
+  {% else %}
+    <p><a href="{% url 'login' %}">Login</a> | <a href="{% url 'register' %}">Register</a></p>
+  {% endif %}
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

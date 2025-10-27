@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Your profile</h2>
+  <p>Username: {{ request.user.username }}</p>
+  <p>Email: {{ request.user.email }}</p>
+  <p>Role: {{ request.user.role }}</p>
+    {% if request.user.avatar %}
+        <img src="{{ request.user.avatar.url }}" alt="avatar" style="max-width:120px;">
+    {% endif %}
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update profile</button>
+  </form>
+{% endblock %}
